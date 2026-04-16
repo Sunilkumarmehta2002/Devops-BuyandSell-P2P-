@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: buyandsell
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: buyandsell
+  template:
+    metadata:
+      labels:
+        app: buyandsell
+    spec:
+      containers:
+        - name: buyandsell
+          image: sunilkumarmehta2002/buyandsell:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 3000
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+          env:
+            - name: PORT
+              value: "3000"
+            - name: NEXTAUTH_URL
+              value: "http://3.83.24.232:30080"
+            - name: NEXT_PUBLIC_URL
+              value: "http://3.83.24.232:30080"
+            - name: NEXTAUTH_SECRET
+              value: "CHANGE_ME_NEXTAUTH_SECRET"
+            - name: MONGODB_URL
+              value: "CHANGE_ME_MONGODB_URL"
+            - name: MONGODB_NAME
+              value: "buyandsell"
+            - name: GOOGLE_CLIENT_ID
+              value: "CHANGE_ME_GOOGLE_CLIENT_ID"
+            - name: GOOGLE_CLIENT_SECRET
+              value: "CHANGE_ME_GOOGLE_CLIENT_SECRET"
+            - name: IMGBB_API_KEY
+              value: "CHANGE_ME_IMGBB_API_KEY"

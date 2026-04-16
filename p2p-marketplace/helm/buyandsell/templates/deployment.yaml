@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "buyandsell.fullname" . }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: {{ include "buyandsell.name" . }}
+  template:
+    metadata:
+      labels:
+        app: {{ include "buyandsell.name" . }}
+    spec:
+      containers:
+        - name: buyandsell
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - containerPort: {{ .Values.service.targetPort }}
+          env:
+            - name: PORT
+              value: {{ .Values.env.PORT | quote }}
+            - name: NEXTAUTH_URL
+              value: {{ .Values.env.NEXTAUTH_URL | quote }}
+            - name: NEXT_PUBLIC_URL
+              value: {{ .Values.env.NEXT_PUBLIC_URL | quote }}
+            - name: NEXTAUTH_SECRET
+              value: {{ .Values.env.NEXTAUTH_SECRET | quote }}
+            - name: MONGODB_URL
+              value: {{ .Values.env.MONGODB_URL | quote }}
+            - name: MONGODB_NAME
+              value: {{ .Values.env.MONGODB_NAME | quote }}
+            - name: GOOGLE_CLIENT_ID
+              value: {{ .Values.env.GOOGLE_CLIENT_ID | quote }}
+            - name: GOOGLE_CLIENT_SECRET
+              value: {{ .Values.env.GOOGLE_CLIENT_SECRET | quote }}
+            - name: IMGBB_API_KEY
+              value: {{ .Values.env.IMGBB_API_KEY | quote }}
+          resources:
+{{ toYaml .Values.resources | indent 12 }}

@@ -1,0 +1,6 @@
+apiVersion: v2
+name: buyandsell
+description: Simple Helm chart for Buy & Sell app
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
